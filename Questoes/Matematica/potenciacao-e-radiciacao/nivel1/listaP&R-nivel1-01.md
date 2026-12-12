@@ -24,7 +24,6 @@ II. $a^2\cdot b^2=(a\cdot b)^2$
 III. $\frac{a^2}{b^2}=(a:b)^2$, com $b\neq 0$.
 
 Assinale a alternativa correta.
-
 a) As afirmativas I, II e III são sempre verdadeiras.
 
 b) Apenas a afirmativa I é sempre verdadeira.
