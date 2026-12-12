@@ -8,7 +8,9 @@
 Analise as afirmativas abaixo, onde \(a\) e \(b\) são números reais.
 
 I. \(a^2+b^2=(a+b)^2\)
+
 II. \(a^2\cdot b^2=(a\cdot b)^2\)
+
 III. \(\dfrac{a^2}{b^2}=(a:b)^2\), com \(b\neq 0\).
 
 Assinale a alternativa correta.
