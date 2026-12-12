@@ -6,7 +6,7 @@ header-includes:
 
 <div align="center">
 
-# Potenciação e Radiciação — N1
+# Potenciação e Radiciação — Lista N1
 
 Ephesus
 
