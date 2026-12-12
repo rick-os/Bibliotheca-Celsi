@@ -14,13 +14,12 @@ As questões seguem a seguinte hierarquia de pastas e arquivos `.md`:
 Questões/
  └── Materia/
       └── Conteudo/
-           └── Nivel/
-                ├── listaConteudo-01.md
-                └── listaConteudo-02.md
+          ├── lista_n1.md
+          └── lista_n2.md
 ```
 - **Matéria:** disciplina ou área do conhecimento (ex.: `Matematica`, `Fisica`, `Historia`).
 - **Conteúdo:** tópico ou assunto específico dentro da matéria.
-- **Nível:** faixa de dificuldade ou etapa de ensino, podendo reunir **uma ou mais listas em `.md`** com quantidades variadas de questões.
+- **Nível:** faixa de dificuldade ou etapa de ensino com quantidades variadas de questões.
 
 ## Objetivo
 
