@@ -6,9 +6,6 @@ on:
     paths:
       - "Questoes/*.md"
       - "Questoes/**/*.md"
-      - "Outros/header.tex"
-      - "Outros/Dockerfile"
-
   workflow_dispatch:
 
 permissions:
@@ -46,13 +43,6 @@ jobs:
             echo "has_files=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: build_docker_image
-        if: steps.changed.outputs.has_files == 'true'
-        run: |
-          docker build \
-            -f Outros/Dockerfile \
-            -t pandoc-latex-koma .
-
       - name: generate_pdfs
         if: steps.changed.outputs.has_files == 'true'
         shell: bash
@@ -74,13 +64,10 @@ jobs:
               -v "$PWD:/data" \
               -u "$(id -u):$(id -g)" \
               -w /data \
-              pandoc-latex-koma \
+              pandoc-latex \
               "$f" \
               -o "$output" \
               --standalone \
-              --from markdown+fancy_lists \
-              --pdf-engine=xelatex \
-              --include-in-header=Outros/header.tex \
               --resource-path="$(dirname "$f"):.:Questoes"
 
           done < changed.txt
