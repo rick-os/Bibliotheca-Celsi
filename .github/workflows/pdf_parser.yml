@@ -100,6 +100,7 @@ jobs:
           if-no-files-found: warn
 
       
+
       - name: send_discord
         if: success() && steps.changed.outputs.has_files == 'true'
         env:
@@ -118,35 +119,55 @@ jobs:
             filename="$(basename "$pdf")"
             directory="$(dirname "$relative_path")"
       
-            # Formata o nome do diretório
             directory="${directory//-/ }"
             directory="${directory^}"
-      
-            echo "Enviando: $filename"
       
             payload="$(jq -cn \
               --arg directory "$directory" \
               --arg filename "$filename" \
-              --arg path "$relative_path" \
               --arg msg "$MSG" \
               '{
-                embeds: [{
-                  title: "PDF gerado",
-                  description: ("**" + $directory + "**\n`" + $filename + "`"),
-                  color: 5793266,
-                  fields: [
-                    {
-                      name: "Commit",
-                      value: $msg,
-                      inline: false
-                    }
-                  ],
-                  footer: {
-                    text: "Bibliotheca Celsi • GitHub Actions"
+                flags: 32768,
+                components: [
+                  {
+                    type: 17,
+                    accent_color: 5793266,
+                    components: [
+                      {
+                        type: 10,
+                        content: ("# " + $directory)
+                      },
+                      {
+                        type: 10,
+                        content: ("**Lista:** `" + $filename + "`")
+                      },
+                      {
+                        type: 14,
+                        divider: true,
+                        spacing: 1
+                      },
+                      {
+                        type: 10,
+                        content: ("**Commit**\n" + $msg)
+                      },
+                      {
+                        type: 14,
+                        divider: true,
+                        spacing: 1
+                      },
+                      {
+                        type: 13,
+                        file: {
+                          url: ("attachment://" + $filename)
+                        }
+                      }
+                    ]
                   }
-                }]
+                ]
               }'
             )"
+      
+            echo "Enviando: $filename"
       
             curl --fail-with-body --silent --show-error \
               -F "payload_json=$payload" \
@@ -155,4 +176,5 @@ jobs:
       
             sleep 1
           done < <(find out -type f -name '*.pdf' -print0)
+
 
