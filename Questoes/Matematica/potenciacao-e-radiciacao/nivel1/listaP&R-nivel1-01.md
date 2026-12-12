@@ -9,9 +9,9 @@ fontsize: 11pt
 numbersections: false
 ---
 
-\begin{questao}{01}{Colégio Naval 2003 — Questão 14}{Potenciação e Radiciação}
-
+\qenum{01. (Colégio Naval 2003 — Questão 14)}
 Analise as afirmativas abaixo, onde $a$ e $b$ são números reais.
+
 I. $a^2+b^2=(a+b)^2$
 
 II. $a^2\cdot b^2=(a\cdot b)^2$
@@ -30,10 +30,9 @@ d) Apenas as afirmativas I e III são sempre verdadeiras.
 
 e) Apenas as afirmativas II e III são sempre verdadeiras.
 
-\end{questao}
+\qspace
 
-\begin{questao}{02}{EEAR — Questão 509}{Potenciação e Radiciação}
-
+\qenum{02. (EEAR — Questão 509)}
 A razão entre o logaritmo de 16 e o de 4, numa mesma base $b$, sendo $0<b\neq 1$, é:
 
 a) $\frac{1}{4}$
@@ -44,10 +43,9 @@ c) $4$
 
 d) $2$
 
-\end{questao}
+\qspace
 
-\begin{questao}{03}{EEAR — Questão 602}{Potenciação e Radiciação}
-
+\qenum{03. (EEAR — Questão 602)}
 Se $f(x)=\log x$ e $a\cdot b=1$, então $f(a)+f(b)$ é igual a:
 
 a) $0$
@@ -58,10 +56,9 @@ c) $10$
 
 d) $100$
 
-\end{questao}
+\qspace
 
-\begin{questao}{04}{EEAR — Questão 611}{Potenciação e Radiciação}
-
+\qenum{04. (EEAR — Questão 611)}
 Se $\log x+\log y=k$, então $\log x^5+\log y^5$ é:
 
 a) $10k$
@@ -72,10 +69,9 @@ c) $5k$
 
 d) $k5$
 
-\end{questao}
+\qspace
 
-\begin{questao}{05}{EEAR — Questão 934}{Potenciação e Radiciação}
-
+\qenum{05. (EEAR — Questão 934)}
 O logaritmo de um produto de dois fatores é igual à soma dos logaritmos de cada fator, mantendo-se a mesma base. Identifique a alternativa que representa a propriedade do logaritmo anunciada.
 
 a) $\log_b(a\cdot c)=\log_b a+\log_b c$
@@ -88,13 +84,14 @@ d) $\log_b(a+c)=\log_b(a\cdot c)$
 
 e) $\log_b(a\cdot c)=\log_b a+\log_f c$
 
-\end{questao}
+\qspace
 
-\begin{questao}{06}{EEAR — Questão 937}{Potenciação e Radiciação}
-
+\qenum{06. (EEAR — Questão 937)}
 Encontre o valor da expressão:
 
-$$E=\underbrace{11^7+11^7+\cdots+11^7}_{11\text{ parcelas}}$$
+$$
+E=\underbrace{11^7+11^7+\cdots+11^7}_{11\text{ parcelas}}
+$$
 
 a) $11^8$
 
@@ -106,10 +103,9 @@ d) $12^{17}$
 
 e) $12^{177}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{07}{EEAR — Questão 958}{Potenciação e Radiciação}
-
+\qenum{07. (EEAR — Questão 958)}
 Identifique a equação exponencial.
 
 a) $2\cdot x=4$
@@ -122,10 +118,9 @@ d) $\log_x 4=2$
 
 e) $2^x=4$
 
-\end{questao}
+\qspace
 
-\begin{questao}{08}{ESSA 1981 — Questão 9}{Potenciação e Radiciação}
-
+\qenum{08. (ESSA 1981 — Questão 9)}
 O resultado de $\left\{\left[(-1)^2\right]^2\right\}^3$ é:
 
 a) $-1$
@@ -136,10 +131,9 @@ c) $0$
 
 d) $12$
 
-\end{questao}
+\qspace
 
-\begin{questao}{09}{ESSA 1982 — Questão 11}{Potenciação e Radiciação}
-
+\qenum{09. (ESSA 1982 — Questão 11)}
 Efetuando $(x^2)^3-(x^3)^2+x^0$, encontramos:
 
 a) $x^5$
@@ -150,10 +144,9 @@ c) $1$
 
 d) $2$
 
-\end{questao}
+\qspace
 
-\begin{questao}{10}{ESSA 1982 — Questão 14}{Potenciação e Radiciação}
-
+\qenum{10. (ESSA 1982 — Questão 14)}
 Efetuando $\sqrt{9}+\sqrt{4}$, encontramos:
 
 a) $13$
@@ -164,10 +157,9 @@ c) $5$
 
 d) $\frac{9}{4}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{11}{ESSA 1982 — Questão 21}{Potenciação e Radiciação}
-
+\qenum{11. (ESSA 1982 — Questão 21)}
 Efetuando $\frac{2^3\cdot 2^2}{2^4}$, encontramos:
 
 a) $2$
@@ -178,10 +170,9 @@ c) $2^9$
 
 d) $2^{20}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{12}{ESSA 1982 — Questão 22}{Potenciação e Radiciação}
-
+\qenum{12. (ESSA 1982 — Questão 22)}
 O resultado de $\sqrt[3]{\frac{8}{27}}$ é:
 
 a) $-\frac{2}{3}$
@@ -192,10 +183,9 @@ c) $\frac{2}{9}$
 
 d) $-\frac{2}{9}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{13}{ESSA 1982 — Questão 23}{Potenciação e Radiciação}
-
+\qenum{13. (ESSA 1982 — Questão 23)}
 O cubo de $0,2$ é:
 
 a) $0,8$
@@ -206,10 +196,9 @@ c) $0,008$
 
 d) $0,0008$
 
-\end{questao}
+\qspace
 
-\begin{questao}{14}{ESSA 1983 — Questão 17}{Potenciação e Radiciação}
-
+\qenum{14. (ESSA 1983 — Questão 17)}
 A expressão $(3\cdot 3^2\cdot 3^3)^4$ é igual a:
 
 a) $3^{20}$
@@ -220,10 +209,9 @@ c) $3^{625}$
 
 d) $3^{24}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{15}{ESSA 1984 — Questão 13}{Potenciação e Radiciação}
-
+\qenum{15. (ESSA 1984 — Questão 13)}
 Resolvendo $a^2\cdot a^3\cdot a^{-4}$, obtemos:
 
 a) $a^2$
@@ -234,10 +222,9 @@ c) $a^{-24}$
 
 d) $a$
 
-\end{questao}
+\qspace
 
-\begin{questao}{16}{ESSA 1985 — Questão 4}{Potenciação e Radiciação}
-
+\qenum{16. (ESSA 1985 — Questão 4)}
 O resultado da expressão $\left(\frac{1}{2}\right)^{-1}-\left(\frac{1}{2}\right)^0$ é:
 
 a) $\frac{1}{2}$
@@ -248,10 +235,9 @@ c) $1$
 
 d) $-\frac{1}{2}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{17}{ESSA 1985 — Questão 31}{Potenciação e Radiciação}
-
+\qenum{17. (ESSA 1985 — Questão 31)}
 O resultado da operação $\sqrt{27}-\sqrt{3}-\sqrt{12}$ é:
 
 a) $0$
@@ -262,10 +248,9 @@ c) $2\sqrt{3}$
 
 d) $3\sqrt{3}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{18}{ESSA 1990 — Questão 9}{Potenciação e Radiciação}
-
+\qenum{18. (ESSA 1990 — Questão 9)}
 Efetuando $2^3-(-2)^2+2^0$, encontramos:
 
 a) $1$
@@ -278,10 +263,9 @@ d) $4$
 
 e) $5$
 
-\end{questao}
+\qspace
 
-\begin{questao}{19}{ESSA 1992 — Questão 9}{Potenciação e Radiciação}
-
+\qenum{19. (ESSA 1992 — Questão 9)}
 Simplificando $\sqrt{20}+\sqrt{45}$, encontramos:
 
 a) $5\sqrt{2}+5\sqrt{3}$
@@ -294,10 +278,9 @@ d) $6\sqrt{5}$
 
 e) $-\sqrt{5}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{20}{ESSA 1994 — Questão 8}{Potenciação e Radiciação}
-
+\qenum{20. (ESSA 1994 — Questão 8)}
 Assinale a alternativa em que temos um par de radicais semelhantes:
 
 a) $9\sqrt{2}$ e $4\sqrt{3}$
@@ -310,10 +293,9 @@ d) $7\sqrt{5}$ e $7\sqrt[3]{2}$
 
 e) $3\sqrt{7}$ e $-3\sqrt{6}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{21}{ESSA 1997 — Questão 3}{Potenciação e Radiciação}
-
+\qenum{21. (ESSA 1997 — Questão 3)}
 O valor de $(4^{-1}-3^{-1})^{-1}$ é igual a:
 
 a) $-12$
@@ -326,10 +308,9 @@ d) $1$
 
 e) $12$
 
-\end{questao}
+\qspace
 
-\begin{questao}{22}{ESSA 2004 — Questão 1}{Potenciação e Radiciação}
-
+\qenum{22. (ESSA 2004 — Questão 1)}
 Dividindo $2^{100}$ por meio, encontra-se:
 
 a) $2^{50}$
@@ -342,10 +323,9 @@ d) $2^{101}$
 
 e) $4^{100}$
 
-\end{questao}
+\qspace
 
-\begin{questao}{23}{EsPCEx 2001 — Questão 22}{Potenciação e Radiciação}
-
+\qenum{23. (EsPCEx 2001 — Questão 22)}
 O conjunto-solução da inequação $\left(\frac{1}{2}\right)^{x-3}\leq\frac{1}{4}$ é:
 
 a) $[5,+\infty[$
@@ -358,4 +338,4 @@ d) $\{x\in\mathbb{R}\mid x\leq-5\}$
 
 e) $\{x\in\mathbb{R}\mid x\geq-5\}$
 
-\end{questao}
+\qspace
