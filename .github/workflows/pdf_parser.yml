@@ -19,22 +19,24 @@ jobs:
             -- 'Questoes/**/*.md' > changed.txt
           cat changed.txt
         
-      - name: generate_pdf
+      
+      - name: generate_pdfs
         run: |
           mkdir -p out
-      
           while IFS= read -r f; do
             [ -f "$f" ] || continue
-      
             docker run --rm \
               -v "$PWD:/data" \
               -u "$(id -u):$(id -g)" \
+              -w /data \
               pandoc/latex \
               "$f" \
               -o "out/$(basename "${f%.md}").pdf" \
+              --standalone \
+              --from markdown+fancy_lists \
               --pdf-engine=xelatex \
-              -V geometry:margin=2cm \
-              --resource-path=Questoes
+              --include-in-header=Outros/header.tex \
+              --resource-path=.:Questoes
           done < changed.txt
 
       - name: send_discord
@@ -44,11 +46,9 @@ jobs:
         run: |
           for pdf in out/*.pdf; do
             [ -e "$pdf" ] || continue
-      
             curl --fail-with-body \
               -F "content=$(basename "$pdf" .pdf) > $MSG" \
               -F "file=@$pdf" \
               "$WEBHOOK"
-      
             sleep 1
           done
