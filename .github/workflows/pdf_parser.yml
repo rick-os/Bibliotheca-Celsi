@@ -14,30 +14,41 @@ jobs:
           fetch-depth: 0
       - name: list_files
         run: |
-          git diff -name-only -diff-filter=AM \
+          git diff --name-only --diff-filter=AM \
             ${{ github.event.before }} ${{ github.sha }} \
-            -- 'Questoes/**.md' > changed.txt
+            -- 'Questoes/**/*.md' > changed.txt
           cat changed.txt
         
       - name: generate_pdf
         run: |
           mkdir -p out
-          while read -r f; do
-            docker run --rm -v "$PWD:/data" -u $(id -u):(id -g) \
-            pandoc/latex "$f" -o "out/$(basename "${f%.md}").pdf" \
-            --pdf-engine=xelatex -V geometry:margin=2cm \
-            --resource-path=Questoes
+      
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+      
+            docker run --rm \
+              -v "$PWD:/data" \
+              -u "$(id -u):$(id -g)" \
+              pandoc/latex \
+              "$f" \
+              -o "out/$(basename "${f%.md}").pdf" \
+              --pdf-engine=xelatex \
+              -V geometry:margin=2cm \
+              --resource-path=Questoes
           done < changed.txt
 
       - name: send_discord
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           MSG: ${{ github.event.head_commit.message }}
-        run: 
+        run: |
           for pdf in out/*.pdf; do
             [ -e "$pdf" ] || continue
+      
             curl --fail-with-body \
-              -F "content=$(basename "$pdf" .pdf) > "$MSG" \
-              -F "file=@$pdf" "$WEBHOOK"
+              -F "content=$(basename "$pdf" .pdf) > $MSG" \
+              -F "file=@$pdf" \
+              "$WEBHOOK"
+      
             sleep 1
           done
