@@ -39,7 +39,7 @@ jobs:
 
       - name: send_discord
         env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          WEBHOOK: ${{ secrets.WEBHOOK }}
           MSG: ${{ github.event.head_commit.message }}
         run: |
           for pdf in out/*.pdf; do
