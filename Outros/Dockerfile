@@ -1,3 +1,3 @@
 FROM pandoc/latex
 
-RUN tlmgr install koma-script enumitem
+RUN tlmgr install koma-script enumitem tcolorbox
