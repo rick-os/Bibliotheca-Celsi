@@ -76,7 +76,7 @@ Logo, o número de acertos do aluno é:
 &nbsp;&nbsp;&nbsp;&nbsp;d) 4290 dam²  
 &nbsp;&nbsp;&nbsp;&nbsp;e) 4,290 dam²
 
-**5.** (CN) Seja n um número natural e ⊕ um operador matemático que aplicado a qualquer número natural, separa os algarismos pares, os soma, e a esse resultado, acrescenta tantos zeros quanto for o número obtido. Exemplo: ⊕(3256) = 2 + 6 = 8, logo fica: 800000000. Sendo assim, o produto $[\oplus(20)]\cdot[\oplus(21)]\cdot[\oplus(22)]\cdot[\oplus(23)]\cdot[\oplus(24)]\cdot\ldots\cdot[\oplus(29)]$ possuirá uma quantidade de zeros igual a
+**5.** (CN) Seja n um número natural e \oplus um operador matemático que aplicado a qualquer número natural, separa os algarismos pares, os soma, e a esse resultado, acrescenta tantos zeros quanto for o número obtido. Exemplo: ⊕(3256) = 2 + 6 = 8, logo fica: 800000000. Sendo assim, o produto $[\oplus(20)]\cdot[\oplus(21)]\cdot[\oplus(22)]\cdot[\oplus(23)]\cdot[\oplus(24)]\cdot\ldots\cdot[\oplus(29)]$ possuirá uma quantidade de zeros igual a
 
 &nbsp;&nbsp;&nbsp;&nbsp;a) 46  
 &nbsp;&nbsp;&nbsp;&nbsp;b) 45  
