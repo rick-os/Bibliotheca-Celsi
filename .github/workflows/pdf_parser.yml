@@ -3,37 +3,77 @@ name: pdf_parser
 on:
   push:
     branches: ["main"]
-    paths: ["Questoes/**/*.md", "Questoes/*.md"]
+    paths:
+      - "Questoes/*.md"
+      - "Questoes/**/*.md"
+      - "Outros/header.tex"
+      - "Outros/Dockerfile"
+
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: list_files
+        id: changed
+        shell: bash
         run: |
-          git diff-tree --no-commit-id --name-only -r HEAD \
-            --diff-filter=AM \
-            -- 'Questoes/*.md' 'Questoes/**/*.md' > changed.txt
+          if git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            git diff --name-only --diff-filter=AM \
+              HEAD^ HEAD -- Questoes/ > changed.txt
+          else
+            git ls-tree -r --name-only HEAD -- Questoes/ > changed.txt
+          fi
+
+          grep -E '\.md$' changed.txt > changed.tmp || true
+          mv changed.tmp changed.txt
+
+          echo "Arquivos encontrados:"
           cat changed.txt
 
+          echo "Quantidade:"
+          wc -l < changed.txt
+
+          if [ -s changed.txt ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhum Markdown alterado no último commit."
+          fi
+
       - name: build_docker_image
+        if: steps.changed.outputs.has_files == 'true'
         run: |
           docker build \
             -f Outros/Dockerfile \
             -t pandoc-latex-koma .
 
       - name: generate_pdfs
+        if: steps.changed.outputs.has_files == 'true'
+        shell: bash
         run: |
           mkdir -p out
 
           while IFS= read -r f; do
             [ -f "$f" ] || continue
+
+            output="out/${f#Questoes/}"
+            output="${output%.md}.pdf"
+
+            mkdir -p "$(dirname "$output")"
+
+            echo "Convertendo: $f"
+            echo "Destino: $output"
 
             docker run --rm \
               -v "$PWD:/data" \
@@ -41,27 +81,68 @@ jobs:
               -w /data \
               pandoc-latex-koma \
               "$f" \
-              -o "out/$(basename "${f%.md}").pdf" \
+              -o "$output" \
               --standalone \
               --from markdown+fancy_lists \
               --pdf-engine=xelatex \
               --include-in-header=Outros/header.tex \
-              --resource-path=.:Questoes
+              --resource-path="$(dirname "$f"):.:Questoes"
 
           done < changed.txt
 
+      - name: list_pdfs
+        if: always()
+        shell: bash
+        run: |
+          echo "PDFs encontrados:"
+
+          if [ -d out ]; then
+            find out -type f -name '*.pdf' -print
+          else
+            echo "Diretório out/ não existe."
+          fi
+
+          echo "Quantidade:"
+          if [ -d out ]; then
+            find out -type f -name '*.pdf' | wc -l
+          else
+            echo "0"
+          fi
+
+      - name: upload_artifact
+        if: always() && steps.changed.outputs.has_files == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-pdfs
+          path: out/**/*.pdf
+          if-no-files-found: warn
+
       - name: send_discord
+        if: success() && steps.changed.outputs.has_files == 'true'
         env:
           WEBHOOK: ${{ secrets.WEBHOOK }}
-          MSG: ${{ github.event.head_commit.message }}
+        shell: bash
         run: |
-          for pdf in out/*.pdf; do
-            [ -e "$pdf" ] || continue
+          if [ -z "$WEBHOOK" ]; then
+            echo "Erro: secret WEBHOOK não configurado."
+            exit 1
+          fi
 
-            curl --fail-with-body \
-              -F "content=$(basename "$pdf" .pdf) > $MSG" \
-              -F "file=@$pdf" \
+          MSG="$(git log -1 --pretty=%s)"
+
+          while IFS= read -r -d '' pdf; do
+            relative_path="${pdf#out/}"
+            content="$relative_path > $MSG"
+
+            payload="$(jq -cn --arg content "$content" \
+              '{content: $content}')"
+
+            echo "Enviando: $pdf"
+
+            curl --fail-with-body --silent --show-error \
+              -F "payload_json=$payload" \
+              -F "files[0]=@$pdf" \
               "$WEBHOOK"
 
             sleep 1
-          done
+          done < <(find out -type f -name '*.pdf' -print0)
