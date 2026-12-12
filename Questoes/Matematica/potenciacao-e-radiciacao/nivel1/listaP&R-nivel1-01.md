@@ -1,8 +1,18 @@
-# Lista P&R 01 — Potenciação, Radiciação e Logaritmos
-
-**Total:** 23 questões | **Dificuldade:** 1/5
-
-## Questões
+---
+title: "Lista P&R 01"
+subtitle: "Potenciação e Radiciação"
+author: "Ephesus"
+lang: pt-BR
+documentclass: scrartcl
+papersize: a4
+fontsize: 11pt
+geometry:
+  - top=2cm
+  - bottom=2cm
+  - left=2.5cm
+  - right=2.5cm
+numbersections: false
+---
 
 ### 01. Colégio Naval 2003 — Questão 14
 Analise as afirmativas abaixo, onde $a$ e $b$ são números reais.
