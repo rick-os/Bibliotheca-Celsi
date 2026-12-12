@@ -64,7 +64,7 @@ jobs:
               -v "$PWD:/data" \
               -u "$(id -u):$(id -g)" \
               -w /data \
-              pandoc-latex \
+              pandoc/latex \
               "$f" \
               -o "$output" \
               --standalone \
