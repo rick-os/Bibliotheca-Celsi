@@ -1,0 +1,54 @@
+
+% Tipografia e matemática
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Controle de listas
+\usepackage{enumitem}
+
+\setlist{
+    nosep,
+    leftmargin=1.5em,
+    itemsep=2pt,
+    parsep=0pt,
+    topsep=4pt,
+    partopsep=0pt
+}
+
+% Espaçamento dos parágrafos
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% Espaçamento das equações
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+% Evita linhas ultrapassando as margens
+\setlength{\emergencystretch}{3em}
+
+% Títulos KOMA-Script
+\setkomafont{section}{\Large\bfseries}
+\setkomafont{subsection}{\large\bfseries}
+\setkomafont{subsubsection}{\normalsize\bfseries}
+
+% Espaçamento dos títulos
+\RedeclareSectionCommand[
+    beforeskip=14pt,
+    afterskip=6pt
+]{section}
+
+\RedeclareSectionCommand[
+    beforeskip=10pt,
+    afterskip=5pt
+]{subsection}
+
+\RedeclareSectionCommand[
+    beforeskip=8pt,
+    afterskip=4pt
+]{subsubsection}
+
+% Numeração das páginas
+\pagestyle{plain}
