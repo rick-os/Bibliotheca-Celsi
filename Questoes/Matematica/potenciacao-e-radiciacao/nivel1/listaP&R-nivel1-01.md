@@ -1,5 +1,5 @@
 ---
-title: "Lista P&R 01"
+title: "Lista de Questões P&R 01"
 subtitle: "Potenciação e Radiciação"
 author: "Ephesus"
 lang: pt-BR
