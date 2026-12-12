@@ -3,33 +3,43 @@ name: pdf_parser
 on:
   push:
     branches: ["main"]
-    paths: ["Questoes/**.md"]
+    paths: ["Questoes/**/*.md", "Questoes/*.md"]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: list_files
         run: |
           git diff --name-only --diff-filter=AM \
-            ${{ github.event.before }} ${{ github.sha }} \
-            -- 'Questoes/**/*.md' > changed.txt
+            "${{ github.event.before }}" "${{ github.sha }}" \
+            -- 'Questoes/*.md' 'Questoes/**/*.md' > changed.txt
+
           cat changed.txt
-        
-      
+
+      - name: build_docker_image
+        run: |
+          docker build \
+            -f Outros/Dockerfile \
+            -t pandoc-latex-koma .
+
       - name: generate_pdfs
         run: |
           mkdir -p out
+
           while IFS= read -r f; do
             [ -f "$f" ] || continue
+
             docker run --rm \
               -v "$PWD:/data" \
               -u "$(id -u):$(id -g)" \
               -w /data \
-              pandoc/latex \
+              pandoc-latex-koma \
               "$f" \
               -o "out/$(basename "${f%.md}").pdf" \
               --standalone \
@@ -37,6 +47,7 @@ jobs:
               --pdf-engine=xelatex \
               --include-in-header=Outros/header.tex \
               --resource-path=.:Questoes
+
           done < changed.txt
 
       - name: send_discord
@@ -46,9 +57,11 @@ jobs:
         run: |
           for pdf in out/*.pdf; do
             [ -e "$pdf" ] || continue
+
             curl --fail-with-body \
               -F "content=$(basename "$pdf" .pdf) > $MSG" \
               -F "file=@$pdf" \
               "$WEBHOOK"
+
             sleep 1
           done
