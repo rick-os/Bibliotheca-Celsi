@@ -99,6 +99,7 @@ jobs:
           path: out/**/*.pdf
           if-no-files-found: warn
 
+      
       - name: send_discord
         if: success() && steps.changed.outputs.has_files == 'true'
         env:
@@ -109,22 +110,49 @@ jobs:
             echo "Erro: secret WEBHOOK não configurado."
             exit 1
           fi
-
+      
           MSG="$(git log -1 --pretty=%s)"
-
+      
           while IFS= read -r -d '' pdf; do
             relative_path="${pdf#out/}"
-            content="$relative_path > $MSG"
-
-            payload="$(jq -cn --arg content "$content" \
-              '{content: $content}')"
-
-            echo "Enviando: $pdf"
-
+            filename="$(basename "$pdf")"
+            directory="$(dirname "$relative_path")"
+      
+            # Formata o nome do diretório
+            directory="${directory//-/ }"
+            directory="${directory^}"
+      
+            echo "Enviando: $filename"
+      
+            payload="$(jq -cn \
+              --arg directory "$directory" \
+              --arg filename "$filename" \
+              --arg path "$relative_path" \
+              --arg msg "$MSG" \
+              '{
+                embeds: [{
+                  title: "PDF gerado",
+                  description: ("**" + $directory + "**\n`" + $filename + "`"),
+                  color: 5793266,
+                  fields: [
+                    {
+                      name: "Commit",
+                      value: $msg,
+                      inline: false
+                    }
+                  ],
+                  footer: {
+                    text: "Bibliotheca Celsi • GitHub Actions"
+                  }
+                }]
+              }'
+            )"
+      
             curl --fail-with-body --silent --show-error \
               -F "payload_json=$payload" \
               -F "files[0]=@$pdf" \
               "$WEBHOOK"
-
+      
             sleep 1
           done < <(find out -type f -name '*.pdf' -print0)
+
