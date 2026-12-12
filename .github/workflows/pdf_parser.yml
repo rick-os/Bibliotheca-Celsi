@@ -4,6 +4,7 @@ on:
   push:
     branches: ["main"]
     paths: ["Questoes/**/*.md", "Questoes/*.md"]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -16,10 +17,9 @@ jobs:
 
       - name: list_files
         run: |
-          git diff --name-only --diff-filter=AM \
-            "${{ github.event.before }}" "${{ github.sha }}" \
+          git diff-tree --no-commit-id --name-only -r HEAD \
+            --diff-filter=AM \
             -- 'Questoes/*.md' 'Questoes/**/*.md' > changed.txt
-
           cat changed.txt
 
       - name: build_docker_image
