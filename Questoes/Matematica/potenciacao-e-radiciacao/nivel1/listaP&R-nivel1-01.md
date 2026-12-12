@@ -12,7 +12,6 @@ numbersections: false
 \begin{questao}{01}{Colégio Naval 2003 — Questão 14}{Potenciação e Radiciação}
 
 Analise as afirmativas abaixo, onde $a$ e $b$ são números reais.
-
 I. $a^2+b^2=(a+b)^2$
 
 II. $a^2\cdot b^2=(a\cdot b)^2$
