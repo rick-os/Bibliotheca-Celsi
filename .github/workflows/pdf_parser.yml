@@ -99,8 +99,6 @@ jobs:
           path: out/**/*.pdf
           if-no-files-found: warn
 
-      
-
       - name: send_discord
         if: success() && steps.changed.outputs.has_files == 'true'
         env:
@@ -115,10 +113,9 @@ jobs:
           MSG="$(git log -1 --pretty=%s)"
       
           while IFS= read -r -d '' pdf; do
-            relative_path="${pdf#out/}"
             filename="$(basename "$pdf")"
+            relative_path="${pdf#out/}"
             directory="$(dirname "$relative_path")"
-      
             directory="${directory//-/ }"
             directory="${directory^}"
       
@@ -128,6 +125,12 @@ jobs:
               --arg msg "$MSG" \
               '{
                 flags: 32768,
+                attachments: [
+                  {
+                    id: 0,
+                    filename: $filename
+                  }
+                ],
                 components: [
                   {
                     type: 17,
@@ -139,7 +142,7 @@ jobs:
                       },
                       {
                         type: 10,
-                        content: ("**Lista:** `" + $filename + "`")
+                        content: ("**Arquivo:** " + $filename)
                       },
                       {
                         type: 14,
@@ -171,10 +174,10 @@ jobs:
       
             curl --fail-with-body --silent --show-error \
               -F "payload_json=$payload" \
-              -F "files[0]=@$pdf" \
-              "$WEBHOOK"
+              -F "files[0]=@$pdf;filename=$filename;type=application/pdf" \
+              "${WEBHOOK}?with_components=true&wait=true"
       
             sleep 1
           done < <(find out -type f -name '*.pdf' -print0)
-
+      
 
