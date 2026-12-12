@@ -1,40 +1,7 @@
-
-\usepackage[
-    a4paper,
-    top=2.3cm,
-    bottom=2.3cm,
-    left=2.5cm,
-    right=2.5cm
-]{geometry}
-
 \usepackage{microtype}
-
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{mathtools}
-
-\usepackage{xcolor}
-\usepackage[most]{tcolorbox}
-\tcbuselibrary{skins, breakable}
-
 \usepackage{enumitem}
-
-\definecolor{primary}{HTML}{315B82}
-\definecolor{primarylight}{HTML}{EAF1F7}
-\definecolor{secondary}{HTML}{64748B}
-\definecolor{bordercolor}{HTML}{CBD5E1}
-\definecolor{textcolor}{HTML}{1E293B}
-
-\color{textcolor}
-
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-
-\setlength{\emergencystretch}{3em}
-
-\clubpenalty=10000
-\widowpenalty=10000
-\displaywidowpenalty=10000
 
 \setlist{
     nosep,
@@ -45,68 +12,46 @@
     partopsep=0pt
 }
 
-\setlist[enumerate]{
-    label=\arabic*.,
-    font=\bfseries
-}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
 
 \setlength{\abovedisplayskip}{9pt}
 \setlength{\belowdisplayskip}{9pt}
 \setlength{\abovedisplayshortskip}{5pt}
 \setlength{\belowdisplayshortskip}{5pt}
-
 \setlength{\jot}{5pt}
 
-\setkomafont{section}{
-    \Large\bfseries\color{primary}
-}
-
-\setkomafont{subsection}{
-    \large\bfseries\color{textcolor}
-}
-
-\setkomafont{subsubsection}{
-    \normalsize\bfseries\color{secondary}
-}
+\setkomafont{section}{\Large\bfseries}
+\setkomafont{subsection}{\large\bfseries}
+\setkomafont{subsubsection}{\normalsize\bfseries}
 
 \RedeclareSectionCommand[
-    beforeskip=18pt,
-    afterskip=8pt
-]{section}
-
-\RedeclareSectionCommand[
-    beforeskip=13pt,
+    beforeskip=14pt,
     afterskip=6pt
-]{subsection}
+]{section}
 
 \RedeclareSectionCommand[
     beforeskip=10pt,
     afterskip=5pt
+]{subsection}
+
+\RedeclareSectionCommand[
+    beforeskip=8pt,
+    afterskip=4pt
 ]{subsubsection}
 
-\newtcolorbox{questao}[3]{
-    enhanced,
-    breakable,
-    colback=primarylight,
-    colframe=bordercolor,
-    colbacktitle=primary,
-    coltitle=white,
-    boxrule=0.5pt,
-    arc=2mm,
-    left=3mm,
-    right=3mm,
-    top=2mm,
-    bottom=2mm,
-    before skip=12pt,
-    after skip=12pt,
-    fonttitle=\bfseries,
-    title={
-        Questão #1
-        \hfill
-        \normalfont\small Página #2
-        \\[-2pt]
-        \normalfont\footnotesize Assunto: #3
-    }
+\newcommand{\qenum}[1]{
+    \par
+    \addvspace{12pt}
+    \noindent
+    \textbf{#1}\enspace
+    \ignorespaces
+}
+
+\newcommand{\qspace}{
+    \par
+    \vspace{3.5cm}
 }
 
 \pagestyle{plain}
